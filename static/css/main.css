@@ -1,0 +1,22 @@
+body {
+    margin: 0;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-color: #f3f2ee;
+    /* color: #1c1c20; */
+}
+p {
+    margin-left: 1rem;
+}
+
+.title {
+    color: #32610b;
+    text-align: center;
+    margin-top: 1rem;
+    margin-left: 1rem;
+}
+
+.taskTable {
+    margin: 0 auto;
+    border-collapse: collapse;
+    width: 80%;
+}

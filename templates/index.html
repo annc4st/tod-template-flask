@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <title>Home - My Flask App</title>
+{% endblock %}
+
+{% block body %}
+    <h1 class="title" >Welcome to My TaskJedi App!</h1>
+   
+    <div class="tasksDiv">
+    <h3 class="title"> Task Jedi</h3>
+    {% if tasks|length <1 %}
+        <h3>No tasks yet. Add a task to get started!</h3>
+    {% else %}
+    <table class="taskTable">
+        <tr>
+            <th>ID</th>
+            <th>Task</th>
+            <th>Added</th>
+            <th>Completed</th>
+            <th>Actions</th>
+        </tr>
+            {% for task in tasks %}
+        <tr>
+            <td>{{ task.id }}</td>
+            <td>{{ task.content }}</td>
+            <td>{{ task.date_created }}</td>
+            <td>{{ task.completed }}</td>
+            <td>
+              <a href="{{ url_for('todo.update', id=task.id) }}">Update</a>
+                <form action="/todos/delete/{{ task.id }}" method="POST" style="display:inline;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+            {% endfor %}
+    </table>
+    {% endif %}
+    </div>
+
+    <div class="addTaskDiv">
+        <h3 class="title"> Add Task</h3>
+        <form action="/todos" method="POST">
+             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="text" id="content" name="content" placeholder="Enter task content" required>
+            <button type="submit" value="Add Task">Add Task</button>
+        </form>
+    </div>
+
+{% endblock %}

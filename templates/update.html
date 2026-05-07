@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block head %}
+<title>Update Task</title>
+{% endblock %}
+
+{% block body %}
+<h1 class="title">My TaskJedi App</h1>
+
+<div class="tasksDiv">
+    <h3 class="title"> Update Task</h3>
+    <form action="/todos/update/{{ task.id }}" method="POST" style="display:inline;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <input type="text" id="content" name="content" value="{{ task.content }}">
+        <input type="checkbox" id="completed" name="completed" value="1" {% if task.completed %}checked{% endif %}>
+        <label for="completed">Completed</label>
+        <button type="submit">Update</button>
+    </form>
+</div>
+{% endblock %}
